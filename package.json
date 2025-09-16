@@ -1,0 +1,21 @@
+{
+  "name": "via-app",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "frontend"
+  ],
+  "scripts": {
+    "start": "npm run start:gateway && npm run start:services && npm run start:frontend",
+    "start:gateway": "npm --workspace services/gateway run start",
+    "start:services": "concurrently \"npm --workspace services/auth-service run start\" \"npm --workspace services/project-service run start\" \"npm --workspace services/ingestion-service run start\" \"npm --workspace services/analysis-service run start\" \"npm --workspace services/knowledge-service run start\" \"npm --workspace services/generation-service run start\" \"npm --workspace services/qa-service run start\" \"npm --workspace services/export-service run start\" \"npm --workspace services/workshop-service run start\"",
+    "start:frontend": "npm --workspace frontend run dev",
+    "test": "npm run test:services && npm run test:frontend",
+    "test:services": "echo \"Tests to be implemented for services.\"",
+    "test:frontend": "echo \"Tests to be implemented for frontend.\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.1"
+  }
+}

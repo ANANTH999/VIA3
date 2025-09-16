@@ -1,0 +1,185 @@
+Visual Intelligence Architect (VIA) - Comprehensive Design Documents
+1 App idea and concept
+1.1 Vision
+The Visual Intelligence Architect (VIA) is a cloud-native platform that helps strategy consultants, innovation teams, facilitators and educators turn complex information into clear, branded presentations, reports and workshops. Users upload multimodal content-slides, documents, spreadsheets, images, audio and video-and trigger AI services to extract facts, classify information by jobs-to-be-done, and map them to relevant frameworks. A drag-and-drop editor with reusable blocks (title + body, two-column text, quotes, callouts, charts, sticky notes, KPI cards, tables and images) allows users to assemble polished slides quickly. A library of archetypes (SWOT analyses, journey maps, value stream maps, war-game matrices and others) provides starting points for common strategic outputs. Users supply brand colours and logos; VIA generates a brand kit and matching 16×9 and portrait templates, ensuring every export reflects corporate identity. All AI actions (summarisation, rewriting, design suggestions, translation, critique, research) are user-initiated; there is no autonomous agent orchestration. Throughout the workflow the system enforces a zero-placeholder guarantee and high quality standards in citation, structure, accessibility and style.
+1.2 Purpose and problem solved
+Traditional executive presentations require extensive manual work to gather information, distil insights, design slides and maintain brand consistency. VIA solves these problems by:
+* Streamlining content generation. Users upload existing research; the system extracts key themes, notes sources and suggests frameworks and archetypes.
+* Automating brand compliance. Colour palettes, fonts, logos and typography rules are applied automatically. Off-brand choices are blocked.
+* Guaranteeing quality. A quality gate validates that slides contain no placeholder text, cite their sources, follow Harvard Business School-style guidelines, meet accessibility standards (contrast =?4.5:1, minimum font size 18?pt) and conform to brand rules. Export is blocked until all issues are resolved.
+* Supporting multiple formats and collaboration. Outputs can be exported as PPTX, PDF, HTML, Keynote, SCORM/xAPI, Word/Google Docs or videos. Real-time workshop features allow facilitators to engage participants with polls, breakout rooms and energy tracking.
+1.3 Value delivered
+* Time savings. Rapid transformation of source documents into polished decks, reports and facilitator guides.
+* Insight reuse. A knowledge module mines patterns across cases, recommends proven strategies and proposes research questions.
+* Consistency and compliance. All outputs honour corporate branding, citation and accessibility standards.
+* Enhanced collaboration. Workshop modules support live polling, breakout sessions, participant dashboards and post-session analytics.
+2 Product Requirements Document (PRD)
+2.1 Functional requirements
+2.1.1 Ingestion & Analysis
+1. Multi-modal input processing. Support uploading documents (PowerPoint, Word, Excel, PDF), images, videos and audio, and extract text, tables and images for analysis. Users may also paste text.
+2. Content classification & extraction. On request, analyse uploaded content to identify jobs-to-be-done, themes and patterns; map them to relevant frameworks (e.g., SWOT, journey map); extract quotes with source references.
+3. Cross-case insight mining. Search past cases and suggest reusable patterns and insights.
+4. Citation capture. Link extracted statements back to their source (page or slide) and verify citations before export.
+2.1.2 Branding & Templating
+5. Brand kit creation. Given a colour palette and logo, generate a brand kit deck defining primary, secondary and neutral colours, typography, logo usage rules and sample layouts; generate corresponding 16×9 and portrait templates.
+6. Theme extraction. Allow users to extract styles from uploaded decks and save them as brand profiles.
+7. Reusable blocks & archetypes. Provide a library of blocks and strategic archetypes. Blocks are defined by relative geometry and style tokens so they adapt automatically to portrait or landscape templates.
+8. Remix options. Offer alternative layouts for each block (e.g., two-column, image left / text right). Users can cycle through or choose from a palette of remixes.
+2.1.3 Editor & Generation
+9. Drag-and-drop editor. Allow users to create decks from scratch or archetypes by dragging blocks onto a canvas. Blocks snap to a grid and inherit theme colours and fonts.
+10. User-triggered AI assistance. Provide discrete AI actions: summarise selected text; rewrite for clarity; translate; critique slides; suggest alternate phrasing; recommend data visualisations; generate talking scripts; translate to multiple languages; answer questions about best practices. Include confidence scores and rationale so users can accept or reject suggestions.
+11. Narrative scaffolding. On request, propose a slide outline (introduction, problem, analysis, recommendations) tailored to the selected archetype and audience and populate draft content.
+12. Workshop facilitation. Support creation of workshops from any deck. Provide features for generating war-game packages; managing session codes and portals; running polls; creating breakout rooms; tracking energy levels; capturing insights; generating dynamic question banks; managing hybrid sessions; recording sessions; scoring participation; generating certificates; using virtual whiteboards; updating content live; tracking participant journeys; providing post-session analytics; supporting series and marketing materials.
+13. Knowledge retrieval. Enable users to search the knowledge base for patterns, executive insights and cross-case correlations when editing.
+2.1.4 Validation & Export
+14. Automated quality assurance. Run a QA service when the user clicks Preview or Export. It must ensure:
+* Zero placeholder guarantee: no lorem ipsum, [insert here], TBD or example.com.
+* Source verification: every factual statement includes a citation; citations resolve correctly.
+* Style conformity: headings and structure follow Harvard Business School guidelines; content uses an executive tone.
+* Accessibility: body text meets WCAG 2.1 AA contrast ratios (=?4.5:1); alt text is provided for images; keyboard navigation is supported.
+* Typography and spacing: minimum font size 18?pt; consistent margins and alignment.
+* Brand compliance: colours and fonts follow the brand kit; logo usage follows rules; copyright and legal disclosures are present.
+15. Export services. After passing QA, allow export to multiple formats:
+* PowerPoint (PPTX) with full formatting, custom animations and speaker notes.
+* PDF with print optimisation, bookmarks and optional compression.
+* Google Slides via OAuth, preserving layouts, images and animations.
+* HTML with responsive design, offline viewing and touch gestures.
+* Keynote and iCloud files with transition and theme mapping.
+* SCORM/xAPI packages with progress tracking and score reporting.
+* Word and Google Docs for longer narratives and facilitator guides.
+* MP4 videos, combining slides and audio with adjustable timings.
+* Batch export of multiple decks with per-deck format selection and summary reporting.
+Integrations include Slack and Microsoft Teams notifications, Miro board exports, Notion card creation and export scheduling (e.g., weekly reports delivered automatically).
+2.1.5 Knowledge Management & Learning
+16. Pattern library. Build a pattern library from cross-case analysis, with context, evidence, confidence scores and tags. Automatically update it when new insights are submitted.
+17. Insight capture & anonymisation. Capture executive insights and success stories; anonymise them to protect confidentiality while enabling reuse.
+18. Strategy mining. Identify successful strategies across cases and recommend them for similar projects.
+19. Framework effectiveness tracking. Track usage metrics for each framework and archetype and visualise them to inform recommendations.
+20. Knowledge graph. Create a graph linking cases, insights, patterns and entities. Provide a query interface and graph visualiser; enable research proposals and topic clustering.
+21. Cross-industry insights. Analyse patterns across industries and suggest how approaches from one domain can transfer to another.
+22. Executive brief packs. Automatically generate concise briefing packs summarising relevant patterns, trends and strategies.
+23. Knowledge gap analysis. Identify gaps in the knowledge base and propose research questions, ranking them by rarity and impact.
+24. Competency models & best practice guides. Generate competency models and best-practice guides using the pattern library. Provide examples and templates.
+25. Decision tracking. Record rationale and key decisions for each recommendation or content generation, maintaining a chain of reasoning.
+2.1.6 Extended Export & Integration
+26. Support full-fidelity exports to all formats listed above, preserving layouts, animations and speaker notes. Provide print-optimised PDF exports with bookmarks. Export to Google Slides, HTML, Keynote, SCORM/xAPI, Word/Google Docs and video; support batch export and recurring scheduled exports. Integrate with Slack, Teams, Miro and Notion for notifications and content sharing; allow export presets (e.g., weekly summary to Slack + PDF). Allow OAuth-based authentication for each external service.
+2.1.7 Expanded AI Assistance
+27. Provide a context-aware suggestions panel offering design improvements, alternative phrasings, relevant data visualisations and layout optimisations. Include an AI chat interface retaining context to answer questions about frameworks and best practices. Propose frameworks and archetypes based on content; identify missing content; deliver step-by-step guidance for complex tasks; critique slides for conciseness, clarity and impact; adjust tone and phrasing; recommend charts; translate content into multiple languages and adapt cultural references; provide audience insights; include confidence scores with rationales; and learn from user feedback to improve future suggestions.
+2.1.8 Extended Workshop & Real-Time Features
+28. Generate complete war-game packages with team materials, facilitator guides, scoring systems and debrief frameworks. Create workshop sessions with unique codes and QR codes; provide participant portals. Offer a real-time facilitation dashboard showing current slide, timer, energy curve, poll results and activity timeline. Track energy levels and suggest pacing adjustments. Support live polls (choice, ranking, open text) with real-time results. Allow creation and management of breakout rooms. Capture workshop insights (sticky notes, comments, votes) and categorise them; feed insights into the knowledge base. Generate dynamic question banks; support hybrid workshops (remote and in-person); record sessions with searchable playback; calculate participation scores and generate certificates; supply collaborative whiteboards; enable live content updates; track participant journeys across sessions; provide post-session analytics; manage workshop series; and generate marketing materials for workshops.
+2.2 Non-functional requirements
+1. Performance: The UI shall respond within 500?ms; AI operations on documents <?20 MB shall complete within 5 seconds. Real-time workshops shall support at least 100 participants with sub-second latency.
+2. Scalability: Use microservices for ingestion, analysis, knowledge management, AI assistance, QA, export and real-time facilitation. Deploy services with Kubernetes and autoscale to handle peaks (e.g., large workshops, bulk exports).
+3. Reliability & availability: Target 99.5 % uptime; implement retry logic and graceful degradation for external APIs. Provide clear error messages and logging.
+4. Security: Encrypt data at rest and in transit; enforce enterprise SSO (OAuth2/SAML/LDAP) and role-based access control. Isolate each organisation's data. Maintain audit logs for all actions.
+5. Usability: Use progressive disclosure to hide advanced options; support dark and light themes; provide tooltips and contextual help. Ensure the UI is intuitive for non-technical users.
+6. Compliance & data protection: Adhere to OWASP ASVS security controls and WCAG 2.1 AA accessibility guidelines. Follow GDPR, SOC2 and other data-protection requirements; provide configurable data-retention and anonymisation policies.
+7. Observability: Expose metrics for response times, queue sizes and error rates; integrate with monitoring tools (Prometheus/Grafana) and alert on SLA breaches.
+8. Internationalisation: Support multiple languages and right-to-left layouts; adjust date, time and number formats based on locale.
+3 User flow diagrams / maps
+3.1 Creating a deck from uploaded content
+1. Login & dashboard: The user signs in via SSO and lands on a dashboard listing recent projects and an option to create a new deck.
+2. Upload sources: The user clicks "Create New Deck" and uploads documents or pastes text. The system stores and processes the files.
+3. Analyse & recommend: The user triggers analysis. The system extracts themes, suggests archetypes and retrieves cross-case insights. The user reviews and accepts or rejects recommendations.
+4. Select archetype & outline: The user selects an archetype or starts from blank. The system proposes an outline and narrative. The user reorders or removes sections as needed.
+5. Set branding: If no brand kit exists, the user provides colours and a logo; the system generates a brand kit and loads the appropriate templates.
+6. Edit slides: In the editor, the user drags blocks onto the canvas, enters or pastes content, and triggers AI suggestions for summaries, rewrites or design improvements. They can remix layouts and consult the knowledge base.
+7. Preview & QA: The user clicks "Preview". The QA service checks for placeholders, citations, style, accessibility and brand compliance. The system displays issues with recommendations; the user fixes them.
+8. Export & share: After passing QA, the user chooses export formats and integration targets. The system queues exports, delivers files and sends notifications. The user reviews the export summary.
+3.2 Running a workshop
+1. Select deck: From the dashboard, the user selects a finished deck and clicks "Start Workshop".
+2. Configure session: The user enters session details (title, date) and invites participants via email or link. The system generates unique session codes and QR codes.
+3. Facilitate live: A real-time dashboard shows the current slide, timer, polls, chat, energy curve and participant list. The facilitator launches polls, opens breakout rooms and monitors engagement. Participants respond via their devices.
+4. Capture & adapt: Insights (votes, sticky notes, comments) are captured and categorised; the system suggests pacing adjustments or energisers based on energy levels. Content can be updated live.
+5. Post-workshop: After ending the session, the system generates a report with engagement metrics, participant scores, feedback and insights. Certificates are issued; recordings are saved and searchable.
+3.3 Creating a brand kit
+1. Open brand kit module: The user clicks "Brand Kit" from the dashboard.
+2. Provide assets: A wizard prompts for primary, secondary and neutral colours and a logo file. The system previews extracted palettes and suggests secondary shades.
+3. Generate kit: The user confirms; the system produces a brand kit deck with colour scales, typography, logo usage guidelines, sample slide layouts, image style guidelines and a data-visualisation palette. It also generates 16×9 and portrait reference templates.
+4. Review & publish: The user downloads the kit or tweaks fonts and colours. Once published, the brand kit becomes selectable for new decks.
+3.4 Building and using the knowledge base
+1. Submit insights: After finishing a project or workshop, users are prompted to submit insights. They select excerpts, add context and categorise them. The system anonymises and stores the insights.
+2. Browse patterns & insights: In the Knowledge hub, users browse patterns by tag, industry or confidence score. Selecting a pattern shows supporting evidence, sample slides, best practices and success metrics.
+3. Explore the graph: A graph explorer displays connections among cases, patterns, strategies and outcomes. Users filter by type (industry, framework, outcome) and click nodes to view detailed information.
+4. Apply insights: When editing a deck, users search the knowledge base; the system recommends patterns, fills in frameworks with relevant data and links to supporting slides.
+3.5 Comprehensive export & integration
+1. Choose formats and targets: In the export dialog, users select one or more formats and integration targets. They configure options such as including speaker notes, compressing PDFs and adding animations.
+2. Authenticate external services: The system prompts users to authenticate services like Google Drive, Slack, Notion or Miro. Tokens are stored securely.
+3. Schedule or export now: Users either export immediately or schedule exports on a recurring basis (e.g., every Monday at 9 AM). Export jobs appear in a queue with status indicators.
+4. Review results: A summary lists exported files and where they were delivered; users can open, resend or export again with different settings.
+4 Wireframes (textual descriptions)
+4.1 Dashboard
+* Top navigation bar: Logo, project search, notifications and user profile menu.
+* Sidebar: Links to Projects, Brand Kits, Templates, Workshops, Knowledge and Settings.
+* Main area: Grid or list of projects with thumbnail previews, titles and statuses (draft, QA, published). A prominent "New Project" button sits at the top.
+4.2 Ingestion & Analysis Page
+* Header: Page title ("Create New Deck") and breadcrumb navigation.
+* Upload panel: Drag-and-drop area for uploading files; accepted formats are listed below. Uploaded files appear with icons, names and sizes; users can remove or re-order them.
+* Analysis results panel: After processing, a card shows detected topics, recommended archetypes, extracted quotes and summary metrics. Buttons let users accept, discard or re-analyse.
+4.3 Editor Page
+* Toolbar: Undo/redo, brand colour palette picker, typography selector, AI assist dropdown (summarise, rewrite, translate, critique), search knowledge base, preview and export buttons.
+* Slide navigator: Vertical strip on the left showing slide thumbnails with add/delete/duplicate options.
+* Canvas: Large central area where the current slide is displayed. Blocks snap to a grid. Resizable handles appear when a block is selected.
+* Block palette: A panel on the right containing block categories (text, charts, tables, images, quotes, sticky notes, KPI cards). Clicking a block inserts it into the canvas; hovering shows variant previews.
+* Property inspector: When a block is selected, this panel displays editable properties (text content, images, alignment, colours, list styles, chart data, remix options, alt text).
+4.4 Preview & QA Page
+* Preview viewer: Each slide is presented sequentially. Users can step through slides.
+* QA checklist: A side panel lists checks (placeholders, citations, style, accessibility, brand rules). Failing checks are highlighted with suggested fixes.
+* Action bar: "Back to Editor" and "Approve & Export" buttons. Export remains disabled until all checks pass.
+4.5 Workshop Dashboard
+* Session controls: Start/stop session, timer, session code/QR code display, participant count.
+* Live view: Current slide view with annotation tools; chat/poll panel; energy curve and statistics; poll results and activity timeline.
+* Participants pane: List of participants with statuses and controls for breakout rooms and mute.
+* Analytics: Real-time engagement metrics and summary charts after the session ends.
+4.6 Knowledge Management Hub
+* Tab bar: Patterns, Insights, Graph and Settings.
+* Patterns tab: Filterable and searchable list of patterns showing tags, confidence scores and usage counts. Selecting a pattern reveals a detail panel with description, evidence, example slides, best practices and links to related cases.
+* Insights tab: Table of submitted insights with columns for industry, date, contributor and impact score. Controls allow anonymisation, editing and deletion.
+* Graph tab: Interactive node-link diagram displaying cases, patterns, strategies and outcomes. Users can zoom, pan, filter by node type and highlight paths.
+* Settings tab: Options to configure anonymisation thresholds, retention policies and contributor credit preferences.
+4.7 Integration Settings Page
+* Connected services list: Shows services (Google Drive, Slack, Teams, Miro, Notion, Calendar) with connection status and configuration options.
+* Add service panel: Lists available services; clicking initiates OAuth and asks for configuration (e.g., Slack channel, Miro board). Users can enable or disable individual features (e.g., notifications, file uploads).
+* Export presets: Users create presets (e.g., "Weekly briefing: PDF + Slack") specifying formats, scheduling and destinations. Presets appear in the export dialog for quick selection.
+5 User stories
+5.1 Creation
+* As a consultant, I want to upload research documents so that the system can extract key insights and suggest presentation structures.
+* As a designer, I want to provide my brand colours and logo so that all slides automatically follow our visual identity.
+* As a content creator, I want to drag and drop predefined blocks and archetypes so that I can assemble a professional deck rapidly.
+* As a user, I want to trigger AI actions (summarisation, rewriting, translation, critique) when I need them so that I remain in control of the output.
+5.2 Quality and compliance
+* As a stakeholder, I want assurance that exported presentations contain no placeholder text and follow established style guidelines.
+* As an accessibility officer, I want all text to meet contrast and font size requirements so that our slides are readable by diverse audiences.
+* As a project manager, I want the system to detect missing citations or broken links and block export until they are fixed.
+5.3 Workshop & collaboration
+* As a facilitator, I want to run interactive workshops with polls, timers and breakout rooms so that participants remain engaged.
+* As a participant, I want to vote and provide feedback through my device so that my voice is heard.
+* As a presenter, I want to see an energy curve and chat messages in real time so that I can adjust my delivery.
+* As an organiser, I want to generate certificates of completion for participants and track individual engagement.
+5.4 Brand management
+* As a brand manager, I want to generate a brand kit using our palette and logo so that new presentations are consistent with our identity.
+* As a designer, I want to extract styles from existing presentations and save them as brand profiles so that old decks can be reused.
+5.5 Export & integration
+* As a user, I want to export my finished deck to PPTX, PDF, Google Slides and other formats so that I can share it with stakeholders using different tools.
+* As a learning manager, I want to export workshops as SCORM/xAPI packages so that they can be uploaded to our LMS.
+* As an operations lead, I want to post decks directly to Slack and Google Slides channels so that my team receives the files without manual uploads.
+* As a project manager, I want to schedule recurring exports (e.g., weekly briefs) so that reports are delivered automatically.
+5.6 Knowledge management
+* As a strategist, I want to browse a library of patterns from previous projects so that I can reuse proven strategies.
+* As a researcher, I want to see anonymised executive insights and pattern correlations so that I can identify trends across industries.
+* As a manager, I want the system to suggest relevant past cases based on my current project so that I can avoid reinventing the wheel.
+5.7 Advanced AI assistance
+* As a designer, I want the AI suggestions panel to recommend alternate layouts, colours and phrasing with a confidence score so that I can choose the best option.
+* As an editor, I want to ask the AI detailed questions about frameworks and get references and links so that I can make informed decisions.
+* As a content owner, I want the AI to translate my deck into multiple languages and adjust tone and cultural references accordingly.
+5.8 Extended workshop features
+* As a facilitator, I want to create war game sessions with team materials and scoring to simulate competitive scenarios.
+* As a presenter, I want the system to display an energy curve and recommend when to take breaks or add energisers.
+* As a coach, I want to track participant journeys across multiple sessions so that I can measure improvement over time.
+5.9 Export & integration (advanced)
+* As an operations lead, I want to export decks directly into Slack channels and Google Slides with scheduled jobs so that my team receives updates automatically.
+* As a learning manager, I want to schedule weekly SCORM exports of updated training materials to our LMS.
+* As a project manager, I want to generate PDF handouts with bookmarks and print optimisation so that clients receive polished documents.
+References
+This document draws on the VIA Functional Requirements Specification (FRS) v2.0 and Technical Requirements Specification (TRS). It covers functional areas such as multi-modal input processing, content generation, quality assurance and validation, knowledge management, AI assistance, workshop facilitation, export and integration, and extends non-functional considerations like microservices architecture, data stores, logging, monitoring, internationalisation and compliance.
+
